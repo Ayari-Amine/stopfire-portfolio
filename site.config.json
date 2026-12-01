@@ -1,13 +1,15 @@
 {
   "_comment": "Edit this file, then run: node tools/build.mjs  -> regenerates public/index.html and public/stopfire.vcf. A link left empty (\"\") hides its button. \"#todo\" shows the button but marks it as not yet configured.",
-
   "siteUrl": "https://card.stop-fire.tn",
   "company": "STOP FIRE",
   "tagline": "Votre partenaire sécurité",
   "jobTitle": "Protection & prévention incendie",
   "since": "2017",
-  "countries": ["Tunisie", "Libye", "Mauritanie"],
-
+  "countries": [
+    "Tunisie",
+    "Libye",
+    "Mauritanie"
+  ],
   "phone": "+21670287133",
   "phoneDisplay": "+216 70 287 133",
   "mobile": "+21654102434",
@@ -16,13 +18,11 @@
   "whatsappMessage": "Bonjour STOP FIRE, je vous contacte suite à votre carte de visite.",
   "email": "contact@stop-fire.tn",
   "website": "https://www.stop-fire.tn",
-
   "linkedin": "#todo",
   "facebook": "#todo",
   "instagram": "#todo",
   "tiktok": "",
   "youtube": "",
-
   "address": {
     "street": "4 Lot Isken 3",
     "city": "Ben Arous",
@@ -30,25 +30,143 @@
     "country": "Tunisie"
   },
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie",
-
   "hours": [
-    { "days": [1, 2, 3, 4, 5], "open": "08:00", "close": "17:00" },
-    { "days": [6], "open": "08:00", "close": "13:00" }
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "days": [
+        6
+      ],
+      "open": "08:00",
+      "close": "13:00"
+    }
   ],
   "hoursRows": [
-    ["Lundi – Vendredi", "08:00 – 17:00"],
-    ["Samedi", "08:00 – 13:00"],
-    ["Dimanche", "Fermé"]
+    [
+      "Lundi – Vendredi",
+      "08:00 – 17:00"
+    ],
+    [
+      "Samedi",
+      "08:00 – 13:00"
+    ],
+    [
+      "Dimanche",
+      "Fermé"
+    ]
   ],
-
   "services": [
-    ["Détection incendie", "APSAD R7"],
-    ["Extinction automatique", "Sprinkler · Gaz · R1 · R13"],
-    ["Désenfumage", "APSAD R17"],
-    ["Extincteurs & RIA", "APSAD R4 · R5"],
-    ["Études ATEX", "Zonage & conformité"],
-    ["Thermographie", "Diagnostic Fluke"]
+    [
+      "Détection incendie",
+      "APSAD R7",
+      "detect"
+    ],
+    [
+      "Extinction automatique",
+      "Sprinkler · Gaz",
+      "sprinkler"
+    ],
+    [
+      "Désenfumage",
+      "APSAD R17",
+      "smoke"
+    ],
+    [
+      "Extincteurs & RIA",
+      "APSAD R4 · R5",
+      "extinguisher"
+    ],
+    [
+      "Études ATEX",
+      "Zonage & conformité",
+      "atex"
+    ],
+    [
+      "Thermographie",
+      "Diagnostic Fluke",
+      "thermo"
+    ]
   ],
-
-  "clients": ["Délice Holding", "Siemens", "Safran", "OMV", "Novotel", "Radisson", "AkzoNobel", "Sagemcom", "Somfy", "Vivo Energy", "STEG", "GE"]
+  "clients": [
+    [
+      "Délice Holding",
+      "delice"
+    ],
+    [
+      "Siemens",
+      "siemens"
+    ],
+    [
+      "Safran",
+      "safran"
+    ],
+    [
+      "OMV",
+      "omv"
+    ],
+    [
+      "Novotel",
+      "novotel"
+    ],
+    [
+      "Radisson",
+      "radisson"
+    ],
+    [
+      "AkzoNobel",
+      "akzonobel"
+    ],
+    [
+      "Sagemcom",
+      "sagemcom"
+    ],
+    [
+      "Somfy",
+      "somfy"
+    ],
+    [
+      "Vivo Energy",
+      "vivo-energy"
+    ],
+    [
+      "STEG",
+      "steg"
+    ],
+    [
+      "GE",
+      "ge"
+    ]
+  ],
+  "slides": [
+    {
+      "word": "Protéger",
+      "line": "Un seul jet.",
+      "accent": "Toute la protection.",
+      "image": "/assets/hero/proteger.webp",
+      "pos": "50% 40%"
+    },
+    {
+      "word": "Prévenir",
+      "line": "Le risque d’explosion,",
+      "accent": "sous contrôle.",
+      "image": "/assets/hero/prevenir.webp",
+      "pos": "50% 30%"
+    },
+    {
+      "word": "Contrôler",
+      "line": "Le risque",
+      "accent": "avant l’incident.",
+      "image": "/assets/hero/controler.webp",
+      "pos": "30% 50%"
+    }
+  ]
 }

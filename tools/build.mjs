@@ -38,6 +38,16 @@ const websiteHost = has(cfg.website) ? new URL(cfg.website).host.replace(/^www\.
 const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "");
 const link = (href) => (isTodo(href) ? 'href="#" data-todo' : `href="${esc(href)}"${ext(href)}`);
 
+/* service icons */
+const SV = {
+  detect: S('<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="2"/><path d="M5.5 6.5A9 9 0 0 1 12 4a9 9 0 0 1 6.5 2.5"/>'),
+  sprinkler: S('<path d="M8 3h8M12 3v5M7 8h10l-2 3H9z"/><path d="M8 15v1M12 15v3M16 15v1M10 20v1M14 20v1"/>'),
+  smoke: S('<path d="M4 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M5 17h6"/>'),
+  extinguisher: S('<path d="M9 9h6v11a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20z"/><path d="M12 9V6M10 6h4M14 6l4-2M12 6c-3 0-5 1-6 3"/>'),
+  atex: S('<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/>'),
+  thermo: S('<path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>'),
+};
+
 /* quick actions (4) */
 const quick = [
   ["phone", "Appeler", has(cfg.phone) ? `tel:${cfg.phone}` : ""],
@@ -45,32 +55,51 @@ const quick = [
   ["email", "E-mail", has(cfg.email) ? `mailto:${cfg.email}` : ""],
   ["maps", "Itinéraire", cfg.mapsUrl],
 ].filter(([, , h]) => has(h))
-  .map(([k, label, h]) => `<a ${link(h)}>${I[k]}<span>${label}</span></a>`).join("\n      ");
+  .map(([k, label, h]) => `<a ${link(h)}><span class="ico c-${k}">${I[k]}</span><span>${label}</span></a>`).join("\n      ");
 
 /* detail rows */
 const rowsDef = [
   ["phone", "Téléphone", cfg.phoneDisplay, has(cfg.phone) ? `tel:${cfg.phone}` : ""],
   ["mobile", "Mobile · WhatsApp", cfg.mobileDisplay, has(cfg.mobile) ? `tel:${cfg.mobile}` : ""],
   ["email", "E-mail", cfg.email, has(cfg.email) ? `mailto:${cfg.email}` : ""],
-  ["website", "Site web", websiteHost, cfg.website],
+  ["website", "Site officiel", websiteHost, cfg.website],
   ["maps", "Adresse", addressLine, cfg.mapsUrl],
 ].filter(([, , v, h]) => has(v) && has(h));
 const rows = rowsDef.map(([k, label, val, h]) =>
-  `<li><a ${link(h)}><span class="ic">${I[k]}</span><span class="tx"><small>${esc(label)}</small><b>${esc(val)}</b></span>${I.chev.replace("<svg", '<svg class="chev"')}</a></li>`
+  `<li><a ${link(h)}><span class="ico c-${k}">${I[k]}</span><span class="tx"><small>${esc(label)}</small><b>${esc(val)}</b></span>${I.chev.replace("<svg", '<svg class="chev"')}</a></li>`
 ).join("\n      ");
 
 /* socials */
 const socialDef = [["linkedin", "LinkedIn"], ["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]]
   .filter(([k]) => has(cfg[k]));
 const socials = socialDef.length
-  ? `<div class="socials">${socialDef.map(([k, label]) => `<a ${link(cfg[k])} aria-label="${label}">${I[k]}</a>`).join("")}</div>`
+  ? `<div class="socials">${socialDef.map(([k, label]) => `<a class="s-${k}" ${link(cfg[k])} aria-label="${label}">${I[k]}<span>${label}</span></a>`).join("")}</div>`
   : "";
 
-const services = cfg.services.map(([t, s]) => `<li><b>${esc(t)}</b><small>${esc(s)}</small></li>`).join("\n      ");
+const services = cfg.services.map(([t, s, ic]) =>
+  `<li><span class="ico">${SV[ic] || SV.detect}</span><b>${esc(t)}</b><span class="tag">${esc(s)}</span></li>`).join("\n      ");
 const dayMap = { "Lundi – Vendredi": "1,2,3,4,5", "Samedi": "6", "Dimanche": "0" };
 const hours = cfg.hoursRows.map(([d, h]) => `<dt data-days="${dayMap[d] ?? ""}">${esc(d)}</dt><dd>${esc(h)}</dd>`).join("\n      ");
-const clients = cfg.clients.map((c) => `<span>${esc(c)}</span>`).join(" <i>·</i> ");
-const metaLine = `${a.city}, ${a.country} · Depuis ${cfg.since}`;
+
+/* client logos: two rows, each duplicated in the template for a seamless loop */
+const tall = new Set(["ge", "steg", "delice", "novotel", "radisson"]);
+const logo = ([name, file]) => `<span><img class="${tall.has(file) ? "tall" : ""}" src="/assets/clients/${file}.webp" alt="${esc(name)}" loading="lazy" decoding="async"></span>`;
+const half = Math.ceil(cfg.clients.length / 2);
+const logosA = cfg.clients.slice(0, half).map(logo).join("");
+const logosB = cfg.clients.slice(half).map(logo).join("");
+const countryLine = `Présents en ${cfg.countries.join(" · ")}`;
+
+/* hero slides + claims */
+const slideImages = cfg.slides.map((s, k) =>
+  `<img ${k < 1 ? `src="${s.image}"` : `data-src="${s.image}"`} alt="" style="object-position:${s.pos}"${k === 0 ? ' fetchpriority="high"' : ""}>`).join("\n      ");
+const slideBars = cfg.slides.map(() => "<span><i></i></span>").join("");
+const claims = cfg.slides.map((s) => `<p><b>${esc(s.word)}.</b><span>${esc(s.line)} <em>${esc(s.accent)}</em></span></p>`).join("\n      ");
+const firstSlide = cfg.slides[0].image;
+
+const phoneIc = I.phone;
+const footPhones = [[cfg.phone, cfg.phoneDisplay], [cfg.mobile, cfg.mobileDisplay]].filter(([p]) => has(p))
+  .map(([p, d]) => `<a href="tel:${p}">${phoneIc}${esc(d)}</a>`).join("");
+const websiteLabel = has(cfg.website) ? new URL(cfg.website).host : "";
 
 const sameAs = [cfg.website, cfg.linkedin, cfg.facebook, cfg.instagram, cfg.tiktok, cfg.youtube].filter((u) => has(u) && !isTodo(u));
 const jsonld = JSON.stringify({
@@ -83,11 +112,12 @@ const jsonld = JSON.stringify({
 }).replace(/</g, "\\u003c");
 
 const vars = {
-  ...cfg, city: `${a.city}, ${a.country}`, quick, rows, socials, services, hours, clients, metaLine, websiteHost, jsonld,
+  ...cfg, city: `${a.city}, ${a.country}`, quick, rows, socials, services, hours, logosA, logosB, countryLine, websiteHost, websiteLabel, jsonld,
+  slideImages, slideBars, claims, firstSlide, footPhones,
   year: String(new Date().getFullYear()), version: Date.now().toString(36),
   clientConfig: JSON.stringify({ hours: cfg.hours }),
 };
-const raw = new Set(["quick", "rows", "socials", "services", "hours", "clients", "jsonld", "clientConfig"]);
+const raw = new Set(["quick", "rows", "socials", "services", "hours", "logosA", "logosB", "slideImages", "slideBars", "claims", "footPhones", "jsonld", "clientConfig"]);
 const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
   if (!(k in vars)) throw new Error(`Unknown placeholder {{${k}}}`);
   return raw.has(k) ? vars[k] : esc(vars[k]);

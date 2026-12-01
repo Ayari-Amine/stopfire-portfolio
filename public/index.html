@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>STOP FIRE · Protection &amp; prévention incendie</title>
-<meta name="description" content="STOP FIRE — Protection &amp; prévention incendie. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX. Ben Arous, Tunisie.">
-<meta name="theme-color" content="#161412">
+<title>STOP FIRE · Votre partenaire sécurité</title>
+<meta name="description" content="STOP FIRE — Protection &amp; prévention incendie. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX, thermographie. Ben Arous, Tunisie.">
+<meta name="theme-color" content="#f7f4f1">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://card.stop-fire.tn/">
 <meta property="og:type" content="website">
@@ -16,73 +16,99 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/logo.webp" as="image" type="image/webp">
+<link rel="preload" href="/assets/hero/proteger.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx4uu7ev">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=mx4v4cze">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"STOP FIRE","slogan":"Votre partenaire sécurité","description":"Protection & prévention incendie","url":"https://card.stop-fire.tn","image":"https://card.stop-fire.tn/assets/contact-photo.jpg","logo":"https://card.stop-fire.tn/assets/logo.png","telephone":"+21670287133","email":"contact@stop-fire.tn","foundingDate":"2017","address":{"@type":"PostalAddress","streetAddress":"4 Lot Isken 3","addressLocality":"Ben Arous","postalCode":"2013","addressCountry":"TN"},"sameAs":["https://www.stop-fire.tn"]}</script>
 </head>
 <body>
-<main class="card">
+<div class="aura" aria-hidden="true"><i class="aura__mint"></i><i class="aura__red"></i><i class="aura__warm"></i></div>
 
-  <header class="cover" aria-hidden="true">
-    <canvas id="fx"></canvas>
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <div class="hero__slides">
+      <img src="/assets/hero/proteger.webp" alt="" style="object-position:50% 40%" fetchpriority="high">
+      <img data-src="/assets/hero/prevenir.webp" alt="" style="object-position:50% 30%">
+      <img data-src="/assets/hero/controler.webp" alt="" style="object-position:30% 50%">
+    </div>
+    <div class="hero__shade"></div>
+    <div class="hero__bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
   </header>
 
+  <!-- ============ IDENTITY ============ -->
   <section class="id">
-    <div class="avatar">
-      <img src="/assets/logo.webp" width="231" height="284" alt="Logo STOP FIRE">
-    </div>
+    <div class="avatar"><img src="/assets/logo.webp" width="231" height="284" alt="Logo STOP FIRE"></div>
     <h1 class="name">STOP <span>FIRE</span></h1>
-    <p class="role">Protection &amp; prévention incendie</p>
-    <p class="meta">Ben Arous, Tunisie · Depuis 2017</p>
+    <p class="tagline">Votre partenaire sécurité</p>
+
+    <div class="claim" id="claim" aria-live="polite">
+      <p><b>Protéger.</b><span>Un seul jet. <em>Toute la protection.</em></span></p>
+      <p><b>Prévenir.</b><span>Le risque d’explosion, <em>sous contrôle.</em></span></p>
+      <p><b>Contrôler.</b><span>Le risque <em>avant l’incident.</em></span></p>
+    </div>
 
     <div class="cta">
-      <a class="btn btn--primary" id="save" href="/stopfire.vcf">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg>
-        Enregistrer le contact
+      <a class="save" id="save" href="/stopfire.vcf">
+        <span class="save__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <span class="save__tx"><small>Carte de visite</small>Enregistrer le contact</span>
       </a>
-      <button class="btn btn--icon" id="share" type="button" aria-label="Partager">
+      <button class="share" id="share" type="button" aria-label="Partager la carte">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
       </button>
     </div>
 
-    <nav class="quick" aria-label="Actions rapides">
-      <a href="tel:+21670287133"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler</span></a>
-      <a href="https://wa.me/21654102434?text=Bonjour%20STOP%20FIRE%2C%20je%20vous%20contacte%20suite%20%C3%A0%20votre%20carte%20de%20visite." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>WhatsApp</span></a>
-      <a href="mailto:contact@stop-fire.tn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>E-mail</span></a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 1 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg><span>Itinéraire</span></a>
+    <nav class="quick" aria-label="Nous contacter">
+      <a href="tel:+21670287133"><span class="ico c-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Appeler</span></a>
+      <a href="https://wa.me/21654102434?text=Bonjour%20STOP%20FIRE%2C%20je%20vous%20contacte%20suite%20%C3%A0%20votre%20carte%20de%20visite." target="_blank" rel="noopener"><span class="ico c-whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></svg></span><span>WhatsApp</span></a>
+      <a href="mailto:contact@stop-fire.tn"><span class="ico c-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span>E-mail</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie" target="_blank" rel="noopener"><span class="ico c-maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 1 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg></span><span>Itinéraire</span></a>
     </nav>
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Coordonnées</h2>
+  <!-- ============ CONTACT ============ -->
+  <section class="panel rv">
+    <h2 class="h">Nos <em>coordonnées</em></h2>
     <ul class="rows">
-      <li><a href="tel:+21670287133"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="tx"><small>Téléphone</small><b>+216 70 287 133</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-      <li><a href="tel:+21654102434"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="tx"><small>Mobile · WhatsApp</small><b>+216 54 102 434</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-      <li><a href="mailto:contact@stop-fire.tn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="tx"><small>E-mail</small><b>contact@stop-fire.tn</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-      <li><a href="https://www.stop-fire.tn" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.7 5.5 3.7 9s-1.2 6.5-3.7 9c-2.5-2.5-3.7-5.5-3.7-9S9.5 5.5 12 3z"/></svg></span><span class="tx"><small>Site web</small><b>stop-fire.tn</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 1 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg></span><span class="tx"><small>Adresse</small><b>4 Lot Isken 3, 2013 Ben Arous</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="tel:+21670287133"><span class="ico c-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="tx"><small>Téléphone</small><b>+216 70 287 133</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="tel:+21654102434"><span class="ico c-mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="tx"><small>Mobile · WhatsApp</small><b>+216 54 102 434</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="mailto:contact@stop-fire.tn"><span class="ico c-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="tx"><small>E-mail</small><b>contact@stop-fire.tn</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="https://www.stop-fire.tn" target="_blank" rel="noopener"><span class="ico c-website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.7 5.5 3.7 9s-1.2 6.5-3.7 9c-2.5-2.5-3.7-5.5-3.7-9S9.5 5.5 12 3z"/></svg></span><span class="tx"><small>Site officiel</small><b>stop-fire.tn</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie" target="_blank" rel="noopener"><span class="ico c-maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 1 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg></span><span class="tx"><small>Adresse</small><b>4 Lot Isken 3, 2013 Ben Arous</b></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
     </ul>
-    <div class="socials"><a href="#" data-todo aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="#" data-todo aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.1 26.1 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73z"/></svg></a><a href="#" data-todo aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a></div>
+    <div class="socials"><a class="s-linkedin" href="#" data-todo aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span>LinkedIn</span></a><a class="s-facebook" href="#" data-todo aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.1 26.1 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73z"/></svg><span>Facebook</span></a><a class="s-instagram" href="#" data-todo aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>Instagram</span></a></div>
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Expertises</h2>
-    <ol class="services">
-      <li><b>Détection incendie</b><small>APSAD R7</small></li>
-      <li><b>Extinction automatique</b><small>Sprinkler · Gaz · R1 · R13</small></li>
-      <li><b>Désenfumage</b><small>APSAD R17</small></li>
-      <li><b>Extincteurs &amp; RIA</b><small>APSAD R4 · R5</small></li>
-      <li><b>Études ATEX</b><small>Zonage &amp; conformité</small></li>
-      <li><b>Thermographie</b><small>Diagnostic Fluke</small></li>
-    </ol>
+  <!-- ============ SERVICES ============ -->
+  <section class="panel panel--plain rv">
+    <h2 class="h">Nos <em>expertises</em></h2>
+    <ul class="services">
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="2"/><path d="M5.5 6.5A9 9 0 0 1 12 4a9 9 0 0 1 6.5 2.5"/></svg></span><b>Détection incendie</b><span class="tag">APSAD R7</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M12 3v5M7 8h10l-2 3H9z"/><path d="M8 15v1M12 15v3M16 15v1M10 20v1M14 20v1"/></svg></span><b>Extinction automatique</b><span class="tag">Sprinkler · Gaz</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M5 17h6"/></svg></span><b>Désenfumage</b><span class="tag">APSAD R17</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h6v11a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20z"/><path d="M12 9V6M10 6h4M14 6l4-2M12 6c-3 0-5 1-6 3"/></svg></span><b>Extincteurs &amp; RIA</b><span class="tag">APSAD R4 · R5</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></svg></span><b>Études ATEX</b><span class="tag">Zonage &amp; conformité</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg></span><b>Thermographie</b><span class="tag">Diagnostic Fluke</span></li>
+    </ul>
   </section>
 
-  <section class="sec">
-    <div class="sec__head">
-      <h2 class="sec__title">Horaires</h2>
+  <!-- ============ CLIENTS ============ -->
+  <section class="panel rv">
+    <h2 class="h">Ils nous font <em>confiance</em></h2>
+    <p class="sub">Présents en Tunisie · Libye · Mauritanie</p>
+    <div class="logos" aria-label="Références clients">
+      <div class="logos__row"><div class="logos__track"><span><img class="tall" src="/assets/clients/delice.webp" alt="Délice Holding" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/siemens.webp" alt="Siemens" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/safran.webp" alt="Safran" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/omv.webp" alt="OMV" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/novotel.webp" alt="Novotel" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/radisson.webp" alt="Radisson" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/delice.webp" alt="Délice Holding" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/siemens.webp" alt="Siemens" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/safran.webp" alt="Safran" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/omv.webp" alt="OMV" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/novotel.webp" alt="Novotel" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/radisson.webp" alt="Radisson" loading="lazy" decoding="async"></span></div></div>
+      <div class="logos__row logos__row--rev"><div class="logos__track"><span><img class="" src="/assets/clients/akzonobel.webp" alt="AkzoNobel" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/sagemcom.webp" alt="Sagemcom" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/somfy.webp" alt="Somfy" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/vivo-energy.webp" alt="Vivo Energy" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/steg.webp" alt="STEG" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/ge.webp" alt="GE" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/akzonobel.webp" alt="AkzoNobel" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/sagemcom.webp" alt="Sagemcom" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/somfy.webp" alt="Somfy" loading="lazy" decoding="async"></span><span><img class="" src="/assets/clients/vivo-energy.webp" alt="Vivo Energy" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/steg.webp" alt="STEG" loading="lazy" decoding="async"></span><span><img class="tall" src="/assets/clients/ge.webp" alt="GE" loading="lazy" decoding="async"></span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ HOURS ============ -->
+  <section class="panel rv">
+    <div class="h-row">
+      <h2 class="h">Nos <em>horaires</em></h2>
       <span class="status" id="openState" hidden></span>
     </div>
     <dl class="hours">
@@ -92,20 +118,22 @@
     </dl>
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Ils nous font confiance</h2>
-    <p class="clients"><span>Délice Holding</span> <i>·</i> <span>Siemens</span> <i>·</i> <span>Safran</span> <i>·</i> <span>OMV</span> <i>·</i> <span>Novotel</span> <i>·</i> <span>Radisson</span> <i>·</i> <span>AkzoNobel</span> <i>·</i> <span>Sagemcom</span> <i>·</i> <span>Somfy</span> <i>·</i> <span>Vivo Energy</span> <i>·</i> <span>STEG</span> <i>·</i> <span>GE</span></p>
-  </section>
-
-  <footer class="foot">
-    <img src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy">
-    <p>© 2026 STOP FIRE · <a href="https://www.stop-fire.tn" target="_blank" rel="noopener">stop-fire.tn</a></p>
+  <!-- ============ FOOTER CTA ============ -->
+  <footer class="foot rv">
+    <p class="foot__title">Une question ? <em>Parlons-en.</em></p>
+    <a class="site" href="https://www.stop-fire.tn" target="_blank" rel="noopener">
+      <span class="site__logo"><img src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy"></span>
+      <span class="site__tx"><small>Site officiel</small>www.stop-fire.tn</span>
+      <span class="site__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <p class="foot__phones"><a href="tel:+21670287133"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+216 70 287 133</a><a href="tel:+21654102434"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+216 54 102 434</a></p>
+    <p class="foot__copy">© 2026 STOP FIRE · Ben Arous, Tunisie</p>
   </footer>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.SF = {"hours":[{"days":[1,2,3,4,5],"open":"08:00","close":"17:00"},{"days":[6],"open":"08:00","close":"13:00"}]};</script>
-<script src="/assets/app.js?v=mx4uu7ev" defer></script>
+<script src="/assets/app.js?v=mx4v4cze" defer></script>
 </body>
 </html>

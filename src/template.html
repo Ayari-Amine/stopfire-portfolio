@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{company}} · {{jobTitle}}</title>
-<meta name="description" content="{{company}} — {{jobTitle}}. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX. {{city}}.">
-<meta name="theme-color" content="#161412">
+<title>{{company}} · {{tagline}}</title>
+<meta name="description" content="{{company}} — {{jobTitle}}. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX, thermographie. {{city}}.">
+<meta name="theme-color" content="#f7f4f1">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="{{siteUrl}}/">
 <meta property="og:type" content="website">
@@ -16,61 +16,83 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/logo.webp" as="image" type="image/webp">
+<link rel="preload" href="{{firstSlide}}" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={{version}}">
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
-<main class="card">
+<div class="aura" aria-hidden="true"><i class="aura__mint"></i><i class="aura__red"></i><i class="aura__warm"></i></div>
 
-  <header class="cover" aria-hidden="true">
-    <canvas id="fx"></canvas>
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <div class="hero__slides">
+      {{slideImages}}
+    </div>
+    <div class="hero__shade"></div>
+    <div class="hero__bars" aria-hidden="true">{{slideBars}}</div>
   </header>
 
+  <!-- ============ IDENTITY ============ -->
   <section class="id">
-    <div class="avatar">
-      <img src="/assets/logo.webp" width="231" height="284" alt="Logo {{company}}">
-    </div>
+    <div class="avatar"><img src="/assets/logo.webp" width="231" height="284" alt="Logo {{company}}"></div>
     <h1 class="name">STOP <span>FIRE</span></h1>
-    <p class="role">{{jobTitle}}</p>
-    <p class="meta">{{metaLine}}</p>
+    <p class="tagline">{{tagline}}</p>
+
+    <div class="claim" id="claim" aria-live="polite">
+      {{claims}}
+    </div>
 
     <div class="cta">
-      <a class="btn btn--primary" id="save" href="/stopfire.vcf">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg>
-        Enregistrer le contact
+      <a class="save" id="save" href="/stopfire.vcf">
+        <span class="save__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <span class="save__tx"><small>Carte de visite</small>Enregistrer le contact</span>
       </a>
-      <button class="btn btn--icon" id="share" type="button" aria-label="Partager">
+      <button class="share" id="share" type="button" aria-label="Partager la carte">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
       </button>
     </div>
 
-    <nav class="quick" aria-label="Actions rapides">
+    <nav class="quick" aria-label="Nous contacter">
       {{quick}}
     </nav>
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Coordonnées</h2>
+  <!-- ============ CONTACT ============ -->
+  <section class="panel rv">
+    <h2 class="h">Nos <em>coordonnées</em></h2>
     <ul class="rows">
       {{rows}}
     </ul>
     {{socials}}
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Expertises</h2>
-    <ol class="services">
+  <!-- ============ SERVICES ============ -->
+  <section class="panel panel--plain rv">
+    <h2 class="h">Nos <em>expertises</em></h2>
+    <ul class="services">
       {{services}}
-    </ol>
+    </ul>
   </section>
 
-  <section class="sec">
-    <div class="sec__head">
-      <h2 class="sec__title">Horaires</h2>
+  <!-- ============ CLIENTS ============ -->
+  <section class="panel rv">
+    <h2 class="h">Ils nous font <em>confiance</em></h2>
+    <p class="sub">{{countryLine}}</p>
+    <div class="logos" aria-label="Références clients">
+      <div class="logos__row"><div class="logos__track">{{logosA}}{{logosA}}</div></div>
+      <div class="logos__row logos__row--rev"><div class="logos__track">{{logosB}}{{logosB}}</div></div>
+    </div>
+  </section>
+
+  <!-- ============ HOURS ============ -->
+  <section class="panel rv">
+    <div class="h-row">
+      <h2 class="h">Nos <em>horaires</em></h2>
       <span class="status" id="openState" hidden></span>
     </div>
     <dl class="hours">
@@ -78,14 +100,16 @@
     </dl>
   </section>
 
-  <section class="sec">
-    <h2 class="sec__title">Ils nous font confiance</h2>
-    <p class="clients">{{clients}}</p>
-  </section>
-
-  <footer class="foot">
-    <img src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy">
-    <p>© {{year}} {{company}} · <a href="{{website}}" target="_blank" rel="noopener">{{websiteHost}}</a></p>
+  <!-- ============ FOOTER CTA ============ -->
+  <footer class="foot rv">
+    <p class="foot__title">Une question ? <em>Parlons-en.</em></p>
+    <a class="site" href="{{website}}" target="_blank" rel="noopener">
+      <span class="site__logo"><img src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy"></span>
+      <span class="site__tx"><small>Site officiel</small>{{websiteLabel}}</span>
+      <span class="site__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <p class="foot__phones">{{footPhones}}</p>
+    <p class="foot__copy">© {{year}} {{company}} · {{city}}</p>
   </footer>
 </main>
 
