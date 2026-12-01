@@ -30,10 +30,12 @@
   <div class="hero__grain" aria-hidden="true"></div>
 
   <div class="stage" id="stage">
+    <div class="bbox" id="bbox">
     <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE (recto : logo STOP FIRE, sécurité incendie, ATEX, thermographie ; verso : {{cardPerson}}, {{cardRole}}, {{email}}, {{phoneDisplay}}, {{mobileDisplay}}). Glissez pour la faire pivoter, touchez pour la retourner.">
       <div class="bface bface--front"><img src="/assets/card-front-1040.webp" srcset="/assets/card-front-700.webp 700w, /assets/card-front-1040.webp 1040w, /assets/card-front-1400.webp 1400w" sizes="340px" width="1040" height="673" alt="" fetchpriority="high" decoding="async"><div class="glare"></div></div>
       <i class="bedge" style="--z:-1.2"></i><i class="bedge" style="--z:-0.8"></i><i class="bedge" style="--z:-0.4"></i><i class="bedge" style="--z:0"></i><i class="bedge" style="--z:0.4"></i><i class="bedge" style="--z:0.8"></i><i class="bedge" style="--z:1.2"></i>
       <div class="bface bface--back"><img src="/assets/card-back-1040.webp" srcset="/assets/card-back-700.webp 700w, /assets/card-back-1040.webp 1040w, /assets/card-back-1400.webp 1400w" sizes="340px" width="1040" height="673" alt="" decoding="async"><div class="glare"></div></div>
+    </div>
     </div>
     <div class="stage__shadow" id="cardShadow"></div>
     <p class="stage__hint" id="hint">{{iconRotate}}Glissez pour faire pivoter · touchez pour retourner</p>
@@ -116,6 +118,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.SF = {{clientConfig}};</script>
+<script src="/assets/card3d.js?v={{version}}" defer></script>
 <script src="/assets/app.js?v={{version}}" defer></script>
 </body>
 </html>

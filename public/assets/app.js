@@ -10,20 +10,32 @@
      Drag sideways to spin it (with momentum), tap to flip it over.
      It settles on the front or the back, then sways gently when left alone.
      Mouse can also tilt it up/down; phones add a little gyroscope tilt. */
-  const card = $("#bcard"), shadow = $("#cardShadow"), hint = $("#hint");
-  if (card) {
+  const card = $("#bcard"), stage = $("#stage"), shadow = $("#cardShadow"), hint = $("#hint");
+  if (card && stage) {
+    // Real WebGL model when available (crisp at any angle); the CSS card is the fallback
+    let gl3d = null;
+    const cv = document.createElement("canvas");
+    cv.className = "card3d"; cv.setAttribute("aria-hidden", "true");
+    if (window.SFCard3D) {
+      ($("#bbox") || stage).appendChild(cv);
+      window.SFCard3D(cv, "/assets/card-front-hd.webp", "/assets/card-back-hd.webp").then((r) => {
+        if (!r) { cv.remove(); return; }
+        gl3d = r; stage.classList.add("is-3d");
+        let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => gl3d.resize(), 120); });
+      }).catch(() => cv.remove());
+    }
     let ry = 0, rx = 0, vy = 0, target = 0, dragging = false, inertia = false;
     let lastX = 0, lastY = 0, lastT = 0, moved = 0, touched = performance.now() - 4000, t0 = performance.now();
     let gx = 0, gy = 0;                                    // gyroscope offsets
     const nearestFace = (a) => Math.round(a / 180) * 180;
     const hideHint = () => hint && hint.classList.add("gone");
 
-    card.addEventListener("pointerdown", (e) => {
+    stage.addEventListener("pointerdown", (e) => {
       dragging = true; inertia = false; moved = 0; vy = 0;
       lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); touched = lastT;
-      card.setPointerCapture(e.pointerId);
+      stage.setPointerCapture(e.pointerId);
     });
-    card.addEventListener("pointermove", (e) => {
+    stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       const now = performance.now(), dx = e.clientX - lastX, dy = e.clientY - lastY, dt = Math.max(now - lastT, 1);
       ry += dx * 0.55;
@@ -40,8 +52,8 @@
       else if (Math.abs(vy) > 1.2) inertia = true;
       else target = nearestFace(ry);
     };
-    card.addEventListener("pointerup", release);
-    card.addEventListener("pointercancel", release);
+    stage.addEventListener("pointerup", release);
+    stage.addEventListener("pointercancel", release);
 
     // mouse hover tilt (desktop) when not dragging
     let hx = 0, hy = 0;
@@ -81,9 +93,10 @@
       const swayY = idle * Math.sin(t * 0.6) * 9, swayX = idle * Math.cos(t * 0.45) * 4;
       const ex = rx - (hy * 8) - gy * 9 + swayX;
       const ey = ry + (hx * 10) + gx * 12 + swayY;
+      const rad = (ey * Math.PI) / 180;
+      if (gl3d) { gl3d.render(-ex, ey); if (shadow) shadow.style.setProperty("--sw", (0.35 + 0.65 * Math.abs(Math.cos(rad))).toFixed(3)); requestAnimationFrame(frame); return; }
       card.style.setProperty("--rx", `${ex.toFixed(2)}deg`);
       card.style.setProperty("--ry", `${ey.toFixed(2)}deg`);
-      const rad = (ey * Math.PI) / 180;
       card.style.setProperty("--gx", `${(50 + Math.sin(rad) * 45).toFixed(1)}%`);
       card.style.setProperty("--gy", `${(35 - ex * 2).toFixed(1)}%`);
       card.style.setProperty("--sheen", `${(45 + Math.sin(rad) * 40).toFixed(1)}%`);
