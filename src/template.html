@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{company}} · {{tagline}}</title>
 <meta name="description" content="{{company}} — {{jobTitle}}. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX, thermographie. {{city}}.">
-<meta name="theme-color" content="#f7f4f1">
+<meta name="theme-color" content="#14110f">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="{{siteUrl}}/">
 <meta property="og:type" content="website">
@@ -16,102 +16,113 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="{{firstSlide}}" as="image" type="image/webp">
+<link rel="preload" href="/assets/logo.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={{version}}">
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i class="aura__mint"></i><i class="aura__red"></i><i class="aura__warm"></i></div>
 
-<main class="wrap">
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+  <div class="hero__grain" aria-hidden="true"></div>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="hero">
-    <div class="hero__slides">
-      {{slideImages}}
+  <div class="stage" id="stage">
+    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE">
+      <div class="bcard__face">
+        <div class="bcard__glow"></div>
+        <img class="bcard__water" src="/assets/logo.webp" width="231" height="284" alt="">
+        <div class="bcard__top">
+          <span class="bcard__brand"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP <b>FIRE</b></span></span>
+          {{iconNfc}}
+        </div>
+        <div class="bcard__bottom">
+          <span class="bcard__role">{{jobTitle}}</span>
+          <span class="bcard__meta">{{websiteHost}} · {{cityShort}}</span>
+        </div>
+      </div>
+      <div class="bcard__glare"></div>
+      <div class="bcard__edge"></div>
     </div>
-    <div class="hero__shade"></div>
-    <div class="hero__bars" aria-hidden="true">{{slideBars}}</div>
-  </header>
+    <div class="stage__shadow"></div>
+  </div>
 
-  <!-- ============ IDENTITY ============ -->
-  <section class="id">
-    <div class="avatar"><img src="/assets/logo.webp" width="231" height="284" alt="Logo {{company}}"></div>
-    <h1 class="name">STOP <span>FIRE</span></h1>
-    <p class="tagline">{{tagline}}</p>
+  <div class="hero__copy">
+    <p class="label label--dark">{{tagline}} · Depuis {{since}}</p>
+    <h1 class="display">Protéger, prévenir,<br><em>contrôler.</em></h1>
+  </div>
+</header>
 
-    <div class="claim" id="claim" aria-live="polite">
-      {{claims}}
-    </div>
+<!-- ================= SHEET ================= -->
+<main class="sheet">
 
-    <div class="cta">
-      <a class="save" id="save" href="/stopfire.vcf">
-        <span class="save__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg></span>
-        <span class="save__tx"><small>Carte de visite</small>Enregistrer le contact</span>
-      </a>
-      <button class="share" id="share" type="button" aria-label="Partager la carte">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
-      </button>
-    </div>
-
+  <section class="actions">
+    <a class="btn-primary" id="save" href="/stopfire.vcf">
+      {{iconUserPlus}}<span>Enregistrer le contact</span>
+    </a>
     <nav class="quick" aria-label="Nous contacter">
       {{quick}}
     </nav>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="panel rv">
-    <h2 class="h">Nos <em>coordonnées</em></h2>
-    <ul class="rows">
+  <section class="card rv">
+    <header class="card__head">
+      <p class="label">Expertises</p>
+      <h2 class="h2">Six métiers, une seule exigence.</h2>
+    </header>
+    <ol class="list list--num">
+      {{services}}
+    </ol>
+  </section>
+
+  <section class="card rv">
+    <header class="card__head">
+      <p class="label">Références</p>
+      <h2 class="h2">Ils nous font confiance.</h2>
+      <p class="muted">{{countryLine}}</p>
+    </header>
+    <ul class="logos">
+      {{logos}}
+    </ul>
+  </section>
+
+  <section class="card rv">
+    <header class="card__head">
+      <p class="label">Contact</p>
+      <h2 class="h2">Restons en contact.</h2>
+    </header>
+    <ul class="list">
       {{rows}}
     </ul>
+    <div class="hours">
+      <div class="hours__head">
+        <span class="hours__title">{{iconClock}}Horaires</span>
+        <span class="status" id="openState" hidden></span>
+      </div>
+      <dl>
+        {{hours}}
+      </dl>
+    </div>
     {{socials}}
   </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="panel panel--plain rv">
-    <h2 class="h">Nos <em>expertises</em></h2>
-    <ul class="services">
-      {{services}}
-    </ul>
-  </section>
-
-  <!-- ============ CLIENTS ============ -->
-  <section class="panel rv">
-    <h2 class="h">Ils nous font <em>confiance</em></h2>
-    <p class="sub">{{countryLine}}</p>
-    <div class="logos" aria-label="Références clients">
-      <div class="logos__row"><div class="logos__track">{{logosA}}{{logosA}}</div></div>
-      <div class="logos__row logos__row--rev"><div class="logos__track">{{logosB}}{{logosB}}</div></div>
-    </div>
-  </section>
-
-  <!-- ============ HOURS ============ -->
-  <section class="panel rv">
-    <div class="h-row">
-      <h2 class="h">Nos <em>horaires</em></h2>
-      <span class="status" id="openState" hidden></span>
-    </div>
-    <dl class="hours">
-      {{hours}}
-    </dl>
-  </section>
-
-  <!-- ============ FOOTER CTA ============ -->
-  <footer class="foot rv">
-    <p class="foot__title">Une question ? <em>Parlons-en.</em></p>
-    <a class="site" href="{{website}}" target="_blank" rel="noopener">
-      <span class="site__logo"><img src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy"></span>
-      <span class="site__tx"><small>Site officiel</small>{{websiteLabel}}</span>
-      <span class="site__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-    <p class="foot__phones">{{footPhones}}</p>
-    <p class="foot__copy">© {{year}} {{company}} · {{city}}</p>
-  </footer>
 </main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <img class="foot__mark" src="/assets/logo.webp" width="231" height="284" alt="" loading="lazy">
+  <p class="foot__title">Une question ?<br><em>Parlons-en.</em></p>
+  <a class="btn-ghost" href="{{website}}" target="_blank" rel="noopener">{{websiteLabel}}{{iconArrow}}</a>
+  <p class="foot__copy">© {{year}} {{company}} · {{city}}</p>
+</footer>
+
+<!-- sticky save bar (appears once the main button is scrolled away) -->
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn-primary" href="/stopfire.vcf" tabindex="-1">{{iconUserPlus}}<span>Enregistrer le contact</span></a>
+  <button class="dock__share" id="share2" type="button" aria-label="Partager" tabindex="-1">{{iconShare}}</button>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

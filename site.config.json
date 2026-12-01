@@ -99,51 +99,63 @@
   "clients": [
     [
       "Délice Holding",
-      "delice"
+      "delice",
+      32.3
     ],
     [
       "Siemens",
-      "siemens"
+      "siemens",
+      16
     ],
     [
       "Safran",
-      "safran"
+      "safran",
+      23.9
     ],
     [
       "OMV",
-      "omv"
+      "omv",
+      22.7
     ],
     [
       "Novotel",
-      "novotel"
+      "novotel",
+      40
     ],
     [
       "Radisson",
-      "radisson"
+      "radisson",
+      31.6
     ],
     [
       "AkzoNobel",
-      "akzonobel"
+      "akzonobel",
+      16
     ],
     [
       "Sagemcom",
-      "sagemcom"
+      "sagemcom",
+      16
     ],
     [
       "Somfy",
-      "somfy"
+      "somfy",
+      23.0
     ],
     [
       "Vivo Energy",
-      "vivo-energy"
+      "vivo-energy",
+      30.9
     ],
     [
       "STEG",
-      "steg"
+      "steg",
+      40
     ],
     [
       "GE",
-      "ge"
+      "ge",
+      32.1
     ]
   ],
   "slides": [
