@@ -20,7 +20,7 @@ tools/make-images.py    ← regenerates favicon / contact photo / og image from 
 
 ## Change a phone number, link, etc.
 
-1. Edit `site.config.json` (an empty `""` hides a button; `"#todo"` shows it greyed out).
+1. Edit `site.config.json` (an empty `""` hides a button; `"#todo"` shows it with a "bientôt disponible" message).
 2. Run `node tools/build.mjs`.
 3. Commit & push. Cloudflare redeploys automatically.
 
