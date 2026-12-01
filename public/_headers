@@ -1,0 +1,14 @@
+/stopfire.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="STOP-FIRE.vcf"
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=300
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

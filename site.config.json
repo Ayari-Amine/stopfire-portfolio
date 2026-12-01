@@ -1,0 +1,54 @@
+{
+  "_comment": "Edit this file, then run: node tools/build.mjs  -> regenerates public/index.html and public/stopfire.vcf. A link left empty (\"\") hides its button. \"#todo\" shows the button but marks it as not yet configured.",
+
+  "siteUrl": "https://card.stop-fire.tn",
+  "company": "STOP FIRE",
+  "tagline": "Votre partenaire sécurité",
+  "jobTitle": "Protection & prévention incendie",
+  "since": "2017",
+  "countries": ["Tunisie", "Libye", "Mauritanie"],
+
+  "phone": "+21670287133",
+  "phoneDisplay": "+216 70 287 133",
+  "mobile": "+21654102434",
+  "mobileDisplay": "+216 54 102 434",
+  "whatsapp": "21654102434",
+  "whatsappMessage": "Bonjour STOP FIRE, je vous contacte suite à votre carte de visite.",
+  "email": "contact@stop-fire.tn",
+  "website": "https://www.stop-fire.tn",
+
+  "linkedin": "#todo",
+  "facebook": "#todo",
+  "instagram": "#todo",
+  "tiktok": "",
+  "youtube": "",
+
+  "address": {
+    "street": "4 Lot Isken 3",
+    "city": "Ben Arous",
+    "postcode": "2013",
+    "country": "Tunisie"
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=STOP+FIRE+4+Lot+Isken+3+2013+Ben+Arous+Tunisie",
+
+  "hours": [
+    { "days": [1, 2, 3, 4, 5], "open": "08:00", "close": "17:00" },
+    { "days": [6], "open": "08:00", "close": "13:00" }
+  ],
+  "hoursRows": [
+    ["Lundi – Vendredi", "08:00 – 17:00"],
+    ["Samedi", "08:00 – 13:00"],
+    ["Dimanche", "Fermé"]
+  ],
+
+  "services": [
+    ["Détection incendie", "APSAD R7"],
+    ["Extinction automatique", "Sprinkler · Gaz · R1 · R13"],
+    ["Désenfumage", "APSAD R17"],
+    ["Extincteurs & RIA", "APSAD R4 · R5"],
+    ["Études ATEX", "Zonage & conformité"],
+    ["Thermographie", "Diagnostic Fluke"]
+  ],
+
+  "clients": ["Délice Holding", "Siemens", "Safran", "OMV", "Novotel", "Radisson", "AkzoNobel", "Sagemcom", "Somfy", "Vivo Energy", "STEG", "GE"]
+}
