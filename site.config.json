@@ -180,5 +180,9 @@
       "image": "/assets/hero/controler.webp",
       "pos": "30% 50%"
     }
-  ]
+  ],
+  "card": {
+    "person": "Mohamed Salah Chaouali",
+    "role": "Gérant"
+  }
 }

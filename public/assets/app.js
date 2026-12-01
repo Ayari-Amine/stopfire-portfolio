@@ -6,60 +6,92 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* ---------- Tilting business card ----------
-     Idle: slow sway. Pointer (desktop) or device tilt (phones) take over.
-     Rotation capped at ~10° and smoothed, so it feels physical, not gimmicky. */
-  const card = $("#bcard");
-  if (card && !reduce) {
-    const MAX = 10;
-    let tx = 0, ty = 0, rx = 0, ry = 0, input = 0, t0 = performance.now(), running = true;
-    const setTarget = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); input = performance.now(); };
+  /* ---------- 3D business card ----------
+     Drag sideways to spin it (with momentum), tap to flip it over.
+     It settles on the front or the back, then sways gently when left alone.
+     Mouse can also tilt it up/down; phones add a little gyroscope tilt. */
+  const card = $("#bcard"), shadow = $("#cardShadow"), hint = $("#hint");
+  if (card) {
+    let ry = 0, rx = 0, vy = 0, target = 0, dragging = false, inertia = false;
+    let lastX = 0, lastY = 0, lastT = 0, moved = 0, touched = performance.now() - 4000, t0 = performance.now();
+    let gx = 0, gy = 0;                                    // gyroscope offsets
+    const nearestFace = (a) => Math.round(a / 180) * 180;
+    const hideHint = () => hint && hint.classList.add("gone");
 
+    card.addEventListener("pointerdown", (e) => {
+      dragging = true; inertia = false; moved = 0; vy = 0;
+      lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); touched = lastT;
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const now = performance.now(), dx = e.clientX - lastX, dy = e.clientY - lastY, dt = Math.max(now - lastT, 1);
+      ry += dx * 0.55;
+      if (e.pointerType === "mouse") rx = Math.max(-35, Math.min(35, rx - dy * 0.4));
+      vy = vy * 0.6 + (dx * 0.55 / dt) * 16 * 0.4;          // deg per frame, smoothed
+      moved += Math.abs(dx) + Math.abs(dy);
+      lastX = e.clientX; lastY = e.clientY; lastT = now; touched = now;
+      if (moved > 8) hideHint();
+    });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false; touched = performance.now();
+      if (moved < 8) { target = nearestFace(ry) + 180; inertia = false; hideHint(); flipEnableGyro(); }
+      else if (Math.abs(vy) > 1.2) inertia = true;
+      else target = nearestFace(ry);
+    };
+    card.addEventListener("pointerup", release);
+    card.addEventListener("pointercancel", release);
+
+    // mouse hover tilt (desktop) when not dragging
+    let hx = 0, hy = 0;
     addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || dragging) return;
       const r = card.getBoundingClientRect();
-      setTarget((e.clientX - (r.left + r.width / 2)) / (r.width / 1.2), (e.clientY - (r.top + r.height / 2)) / (r.height * 1.4));
+      hx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width));
+      hy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height));
     }, { passive: true });
 
-    const onTilt = (e) => {
-      if (e.beta == null) return;
-      // phone held upright ≈ beta 45–60°
-      setTarget((e.gamma || 0) / 25, ((e.beta || 50) - 50) / 25);
+    // gyroscope (Android: immediate, iOS: after the first tap)
+    const onTilt = (e) => { if (e.beta == null) return; gx = Math.max(-1, Math.min(1, (e.gamma || 0) / 30)); gy = Math.max(-1, Math.min(1, ((e.beta || 50) - 50) / 30)); };
+    let gyroOn = false;
+    const flipEnableGyro = () => {
+      if (gyroOn || !window.DeviceOrientationEvent) return;
+      if (typeof DeviceOrientationEvent.requestPermission === "function")
+        DeviceOrientationEvent.requestPermission().then((r) => { if (r === "granted") { gyroOn = true; addEventListener("deviceorientation", onTilt); } }).catch(() => {});
+      else { gyroOn = true; addEventListener("deviceorientation", onTilt); }
     };
-    const enableGyro = () => {
-      const D = window.DeviceOrientationEvent;
-      if (!D) return;
-      if (typeof D.requestPermission === "function") {
-        D.requestPermission().then((s) => { if (s === "granted") addEventListener("deviceorientation", onTilt); }).catch(() => {});
-      } else addEventListener("deviceorientation", onTilt);
-    };
-    // Android: works straight away. iOS: needs a tap (on the card).
-    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") enableGyro();
-    card.addEventListener("click", () => { enableGyro(); flip(); });
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") flipEnableGyro();
 
-    // little "flip" pulse on tap
-    let kick = 0;
-    const flip = () => { kick = 1; };
-
+    let running = true;
     const frame = (now) => {
       if (!running) return;
-      const idle = now - input > 2500;
+      if (!dragging) {
+        if (inertia) {
+          ry += vy; vy *= 0.955;
+          if (Math.abs(vy) < 0.9) { inertia = false; target = nearestFace(ry + vy * 12); }
+        } else {
+          ry += (target - ry) * 0.075;                       // spring to the resting face
+        }
+        rx += (0 - rx) * 0.06;
+      }
+      // ambient life: gentle sway when idle + hover/gyro tilt
+      const idle = reduce ? 0 : Math.min(1, Math.max(0, (now - touched - 2500) / 1500));
       const t = (now - t0) / 1000;
-      const gx = idle ? Math.sin(t * 0.6) * 0.55 : tx;
-      const gy = idle ? Math.cos(t * 0.45) * 0.35 : ty;
-      rx += ((-gy * MAX) - rx) * 0.08;
-      ry += ((gx * MAX) - ry) * 0.08;
-      kick *= 0.92;
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${(ry + Math.sin(kick * Math.PI) * 14).toFixed(2)}deg`);
-      card.style.setProperty("--gx", `${(50 + ry * 4).toFixed(1)}%`);
-      card.style.setProperty("--gy", `${(40 - rx * 4).toFixed(1)}%`);
-      card.style.setProperty("--sheen", `${(45 + ry * 3.5).toFixed(1)}%`);
+      const swayY = idle * Math.sin(t * 0.6) * 9, swayX = idle * Math.cos(t * 0.45) * 4;
+      const ex = rx - (hy * 8) - gy * 9 + swayX;
+      const ey = ry + (hx * 10) + gx * 12 + swayY;
+      card.style.setProperty("--rx", `${ex.toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${ey.toFixed(2)}deg`);
+      const rad = (ey * Math.PI) / 180;
+      card.style.setProperty("--gx", `${(50 + Math.sin(rad) * 45).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(35 - ex * 2).toFixed(1)}%`);
+      card.style.setProperty("--sheen", `${(45 + Math.sin(rad) * 40).toFixed(1)}%`);
+      if (shadow) shadow.style.setProperty("--sw", (0.35 + 0.65 * Math.abs(Math.cos(rad))).toFixed(3));
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-    const io = new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(frame); });
-    io.observe(card);
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(frame); }).observe(card);
   }
 
   /* ---------- Embers (few, slow, faint) ---------- */

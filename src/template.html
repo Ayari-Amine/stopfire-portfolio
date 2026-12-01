@@ -19,7 +19,7 @@
 <link rel="preload" href="/assets/logo.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={{version}}">
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
@@ -31,23 +31,36 @@
   <div class="hero__grain" aria-hidden="true"></div>
 
   <div class="stage" id="stage">
-    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE">
-      <div class="bcard__face">
-        <div class="bcard__glow"></div>
-        <img class="bcard__water" src="/assets/logo.webp" width="231" height="284" alt="">
-        <div class="bcard__top">
-          <span class="bcard__brand"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP <b>FIRE</b></span></span>
-          {{iconNfc}}
-        </div>
-        <div class="bcard__bottom">
-          <span class="bcard__role">{{jobTitle}}</span>
-          <span class="bcard__meta">{{websiteHost}} · {{cityShort}}</span>
-        </div>
+    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE — glissez pour la faire pivoter, touchez pour la retourner">
+      <!-- front -->
+      <div class="bface bface--front">
+        <div class="bf-glow"></div>
+        <div class="bf-logo"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP FIRE</span></div>
+        <p class="bf-tag">Sécurité incendie · ATEX · Thermographie</p>
+        <div class="glare"></div>
       </div>
-      <div class="bcard__glare"></div>
-      <div class="bcard__edge"></div>
+      <!-- edge thickness -->
+      <i class="bedge" style="--z:-1.2"></i><i class="bedge" style="--z:-0.8"></i><i class="bedge" style="--z:-0.4"></i><i class="bedge" style="--z:0"></i><i class="bedge" style="--z:0.4"></i><i class="bedge" style="--z:0.8"></i><i class="bedge" style="--z:1.2"></i>
+      <!-- back -->
+      <div class="bface bface--back">
+        <div class="bb-contact">
+          <p><b>Email :</b> {{email}}</p>
+          <p><b>Téléphone :</b> {{phoneDisplay}}</p>
+          <p><b>Mobile :</b> {{mobileDisplay}}</p>
+          <p><b>Site :</b> {{websiteHostWww}}</p>
+        </div>
+        <div class="bb-person"><b>{{cardPerson}}</b><span>{{cardRole}}</span></div>
+        <div class="bb-logo"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP FIRE</span></div>
+        <div class="bb-addr">
+          <p><b>Adresse :</b> {{cardAddress1}}</p>
+          <p>{{cardAddress2}}</p>
+          <p><b>Expertise :</b> Incendie · ATEX · Thermographie</p>
+        </div>
+        <div class="glare"></div>
+      </div>
     </div>
-    <div class="stage__shadow"></div>
+    <div class="stage__shadow" id="cardShadow"></div>
+    <p class="stage__hint" id="hint">{{iconRotate}}Glissez pour faire pivoter · touchez pour retourner</p>
   </div>
 
   <div class="hero__copy">

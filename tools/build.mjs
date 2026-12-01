@@ -28,6 +28,7 @@ const I = {
   chev: '<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   arrow: svg('<path d="M7 17 17 7M7 7h10v10"/>'),
   clock: svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  rotate: svg('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
   nfc: svg('<path d="M6 8.32a7.43 7.43 0 0 1 0 7.36M9.46 6.21a11.76 11.76 0 0 1 0 11.58M12.91 4.1a15.91 15.91 0 0 1 .01 15.8M16.37 2a20.16 20.16 0 0 1 0 20"/>'),
   linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
   facebook: svg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
@@ -92,12 +93,15 @@ const jsonld = JSON.stringify({
 
 const vars = {
   ...cfg, city: `${a.city}, ${a.country}`, cityShort: a.city,
+  cardPerson: cfg.card?.person || cfg.company, cardRole: cfg.card?.role || "",
+  cardAddress1: `${a.street},`, cardAddress2: `${a.postcode} ${a.city}, ${a.country}`,
+  websiteHostWww: has(cfg.website) ? new URL(cfg.website).host : "", iconRotate: I.rotate,
   quick, rows, socials, services, hours, logos, countryLine, websiteHost, websiteLabel, jsonld,
   iconNfc: I.nfc, iconUserPlus: I.userPlus, iconClock: I.clock, iconArrow: I.arrow, iconShare: I.share,
   year: String(new Date().getFullYear()), version: Date.now().toString(36),
   clientConfig: JSON.stringify({ hours: cfg.hours }),
 };
-const raw = new Set(["quick", "rows", "socials", "services", "hours", "logos", "jsonld", "clientConfig", "iconNfc", "iconUserPlus", "iconClock", "iconArrow", "iconShare"]);
+const raw = new Set(["quick", "rows", "socials", "services", "hours", "logos", "jsonld", "clientConfig", "iconNfc", "iconUserPlus", "iconClock", "iconArrow", "iconShare", "iconRotate"]);
 const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
   if (!(k in vars)) throw new Error(`Unknown placeholder {{${k}}}`);
   return raw.has(k) ? vars[k] : esc(vars[k]);

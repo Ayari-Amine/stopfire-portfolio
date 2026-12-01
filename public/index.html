@@ -19,8 +19,8 @@
 <link rel="preload" href="/assets/logo.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx4vov30">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=mx4vu5cw">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"STOP FIRE","slogan":"Votre partenaire sécurité","description":"Protection & prévention incendie","url":"https://card.stop-fire.tn","image":"https://card.stop-fire.tn/assets/contact-photo.jpg","logo":"https://card.stop-fire.tn/assets/logo.png","telephone":"+21670287133","email":"contact@stop-fire.tn","foundingDate":"2017","address":{"@type":"PostalAddress","streetAddress":"4 Lot Isken 3","addressLocality":"Ben Arous","postalCode":"2013","addressCountry":"TN"},"sameAs":["https://www.stop-fire.tn"]}</script>
 </head>
 <body>
@@ -31,23 +31,36 @@
   <div class="hero__grain" aria-hidden="true"></div>
 
   <div class="stage" id="stage">
-    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE">
-      <div class="bcard__face">
-        <div class="bcard__glow"></div>
-        <img class="bcard__water" src="/assets/logo.webp" width="231" height="284" alt="">
-        <div class="bcard__top">
-          <span class="bcard__brand"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP <b>FIRE</b></span></span>
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36M9.46 6.21a11.76 11.76 0 0 1 0 11.58M12.91 4.1a15.91 15.91 0 0 1 .01 15.8M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>
-        </div>
-        <div class="bcard__bottom">
-          <span class="bcard__role">Protection &amp; prévention incendie</span>
-          <span class="bcard__meta">stop-fire.tn · Ben Arous</span>
-        </div>
+    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE — glissez pour la faire pivoter, touchez pour la retourner">
+      <!-- front -->
+      <div class="bface bface--front">
+        <div class="bf-glow"></div>
+        <div class="bf-logo"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP FIRE</span></div>
+        <p class="bf-tag">Sécurité incendie · ATEX · Thermographie</p>
+        <div class="glare"></div>
       </div>
-      <div class="bcard__glare"></div>
-      <div class="bcard__edge"></div>
+      <!-- edge thickness -->
+      <i class="bedge" style="--z:-1.2"></i><i class="bedge" style="--z:-0.8"></i><i class="bedge" style="--z:-0.4"></i><i class="bedge" style="--z:0"></i><i class="bedge" style="--z:0.4"></i><i class="bedge" style="--z:0.8"></i><i class="bedge" style="--z:1.2"></i>
+      <!-- back -->
+      <div class="bface bface--back">
+        <div class="bb-contact">
+          <p><b>Email :</b> contact@stop-fire.tn</p>
+          <p><b>Téléphone :</b> +216 70 287 133</p>
+          <p><b>Mobile :</b> +216 54 102 434</p>
+          <p><b>Site :</b> www.stop-fire.tn</p>
+        </div>
+        <div class="bb-person"><b>Mohamed Salah Chaouali</b><span>Gérant</span></div>
+        <div class="bb-logo"><img src="/assets/logo.webp" width="231" height="284" alt=""><span>STOP FIRE</span></div>
+        <div class="bb-addr">
+          <p><b>Adresse :</b> 4 Lot Isken 3,</p>
+          <p>2013 Ben Arous, Tunisie</p>
+          <p><b>Expertise :</b> Incendie · ATEX · Thermographie</p>
+        </div>
+        <div class="glare"></div>
+      </div>
     </div>
-    <div class="stage__shadow"></div>
+    <div class="stage__shadow" id="cardShadow"></div>
+    <p class="stage__hint" id="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Glissez pour faire pivoter · touchez pour retourner</p>
   </div>
 
   <div class="hero__copy">
@@ -151,6 +164,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.SF = {"hours":[{"days":[1,2,3,4,5],"open":"08:00","close":"17:00"},{"days":[6],"open":"08:00","close":"13:00"}]};</script>
-<script src="/assets/app.js?v=mx4vov30" defer></script>
+<script src="/assets/app.js?v=mx4vu5cw" defer></script>
 </body>
 </html>
