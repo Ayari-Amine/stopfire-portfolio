@@ -12,6 +12,7 @@ public/                 ← the website (this folder is what gets deployed)
   stopfire.vcf          ← generated contact card ("Enregistrer le contact")
   _headers              ← Cloudflare headers (vCard MIME type, caching)
   assets/               ← style.css, app.js, logo, icons, social preview
+  assets/card-*.webp    ← the 3D card faces, extracted from the print PDF (tools/card-from-pdf.py)
   assets/hero/          ← Protéger / Prévenir / Contrôler banner images (from our posters)
   assets/clients/       ← client logos (from our "Ils nous font confiance" poster)
 site.config.json        ← ALL the content: phones, links, hours, services…
