@@ -20,8 +20,9 @@
   --ink-2:#4a4644;
   --muted:#8b8682;
   --line:rgba(22,20,20,.08);
-  --graphite:#2b2b2b;
-  --on-dark:#faf9f7; --on-dark-2:rgba(250,249,247,.6);
+  --cream:#fbf8f3; --cream-2:#f4efe8;             /* hero + footer (card's cream halo) */
+  --glow:rgba(253,120,60,.28);                     /* soft orange glow, as on the posters */
+  --on-hero:#161414; --on-hero-2:rgba(22,20,20,.55);
   --ok:#22a355;
 
   --r-sm:8px; --r-md:16px; --r-lg:24px;
@@ -37,7 +38,7 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--graphite)}
+html{-webkit-text-size-adjust:100%;background:var(--cream-2)}
 body{font-family:var(--font);font-size:15px;line-height:1.5;letter-spacing:-.006em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -50,21 +51,22 @@ em{font-style:normal;color:var(--accent)}
 .display{font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-.03em}
 .h2{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .label{font-size:11px;line-height:1;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.label--dark{color:var(--on-dark-2)}
+.label--dark{color:var(--on-hero-2)}
 .muted{font-size:13px;color:var(--muted)}
 
 /* =====================================================================
-   HERO — graphite studio backdrop (as in the card mockup)
+   HERO — cream with a soft orange glow (card halo + poster glows)
    ===================================================================== */
 .hero{
-  position:relative;overflow:hidden;color:var(--on-dark);
+  position:relative;overflow:hidden;color:var(--on-hero);
   padding:calc(var(--s7) + env(safe-area-inset-top)) var(--gutter) calc(var(--s7) + var(--s5));
   background:
-    radial-gradient(90% 70% at 20% 0%, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 60%),
-    linear-gradient(180deg, #474747 0%, #333 45%, var(--graphite) 100%);
+    radial-gradient(90% 60% at 50% 35%, var(--glow) 0%, rgba(253,120,60,0) 62%),
+    radial-gradient(60% 40% at 0% 0%, rgba(255,255,255,.9), rgba(255,255,255,0)),
+    linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
 }
 .hero__grain{
-  position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -94,7 +96,7 @@ em{font-style:normal;color:var(--accent)}
 .stage__shadow{
   position:absolute;left:50%;bottom:-20px;width:82%;height:30px;border-radius:50%;z-index:-1;
   transform:translateX(-50%) scaleX(var(--sw,1));
-  background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0));filter:blur(6px);
+  background:radial-gradient(closest-side, rgba(120,40,20,.35), rgba(120,40,20,0));filter:blur(6px);
 }
 .stage::before{ /* soft warm bounce from the orange card */
   content:"";position:absolute;left:12%;right:12%;bottom:-30px;height:56px;z-index:-2;
@@ -108,13 +110,13 @@ em{font-style:normal;color:var(--accent)}
 .stage:active{cursor:grabbing}
 .stage__hint{
   display:flex;align-items:center;justify-content:center;gap:6px;margin-top:var(--s6);
-  font-size:12px;color:var(--on-dark-2);transition:opacity .5s var(--out);
+  font-size:12px;color:var(--on-hero-2);transition:opacity .5s var(--out);
 }
 .stage__hint .i{width:14px;height:14px}
 .stage__hint.gone{opacity:0}
 
 .hero__copy{position:relative;margin-top:var(--s5);text-align:center;animation:fade .9s .15s var(--out) both}
-.hero__copy .display{margin-top:var(--s3);color:var(--on-dark)}
+.hero__copy .display{margin-top:var(--s3);color:var(--on-hero)}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 
 /* =====================================================================
@@ -123,6 +125,7 @@ em{font-style:normal;color:var(--accent)}
 .sheet{
   position:relative;z-index:1;margin-top:calc(var(--s5) * -1);
   background:var(--paper);border-radius:var(--r-lg) var(--r-lg) 0 0;
+  box-shadow:0 -1px 0 rgba(22,20,20,.06), 0 -12px 30px -18px rgba(120,40,20,.25);
   padding:var(--s5) var(--gutter) var(--s7);
   display:flex;flex-direction:column;gap:var(--s4);
 }
@@ -197,24 +200,25 @@ em{font-style:normal;color:var(--accent)}
 .socials .ib{width:18px;height:18px}
 
 /* =====================================================================
-   FOOTER — graphite, like the hero
+   FOOTER — cream with the orange glow, like the hero
    ===================================================================== */
 .foot{
-  text-align:center;color:var(--on-dark);
+  text-align:center;color:var(--on-hero);
   padding:var(--s8) var(--gutter) calc(var(--s8) + 72px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(90% 70% at 80% 0%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 60%),
-    linear-gradient(180deg, #333 0%, var(--graphite) 100%);
+    radial-gradient(90% 70% at 50% 0%, rgba(253,120,60,.22) 0%, rgba(253,120,60,0) 70%),
+    var(--cream-2);
+  border-top:1px solid var(--line);
 }
 .foot__mark{width:30px;height:auto;margin:0 auto var(--s5)}
 .foot__title{font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-.03em}
 .btn-ghost{
   display:inline-flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s5);margin-top:var(--s5);
-  border-radius:var(--r-md);border:1px solid rgba(250,249,247,.2);font-size:14px;font-weight:600;color:var(--on-dark);transition:background .15s;
+  border-radius:var(--r-md);border:1px solid rgba(22,20,20,.18);font-size:14px;font-weight:600;color:var(--on-hero);transition:background .15s;
 }
-.btn-ghost:active{background:rgba(250,249,247,.08)}
+.btn-ghost:active{background:rgba(22,20,20,.05)}
 .btn-ghost .i{width:18px;height:18px}
-.foot__copy{margin-top:var(--s6);font-size:12px;color:var(--on-dark-2)}
+.foot__copy{margin-top:var(--s6);font-size:12px;color:var(--on-hero-2)}
 
 /* ---------- sticky save bar ---------- */
 .dock{
