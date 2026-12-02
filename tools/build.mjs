@@ -89,8 +89,8 @@ const fold = (line) => { const out = []; let s = line; while (s.length > 75) { o
 const photo = join(root, "public/assets/contact-photo.jpg");
 const vcard = (t) => {
   const L = ["BEGIN:VCARD", "VERSION:3.0", `N:;${v(cfg.company)};;;`, `FN:${v(cfg.company)}`, `ORG:${v(cfg.company)}`, `TITLE:${v(t.jobTitle)}`, "X-ABShowAs:COMPANY"];
-  if (has(cfg.phone)) L.push(`TEL;TYPE=WORK,VOICE,pref:${cfg.phone}`);
-  if (has(cfg.mobile)) L.push(`TEL;TYPE=CELL,VOICE:${cfg.mobile}`);
+  if (has(cfg.mobile)) L.push(`TEL;TYPE=CELL,VOICE,pref:${cfg.mobile}`);
+  if (has(cfg.phone)) L.push(`TEL;TYPE=WORK,VOICE:${cfg.phone}`);
   if (has(cfg.whatsapp) && `+${cfg.whatsapp}` !== cfg.mobile) L.push(`item9.TEL:+${cfg.whatsapp}`, "item9.X-ABLabel:WhatsApp");
   if (has(cfg.email)) L.push(`EMAIL;TYPE=INTERNET,WORK,pref:${cfg.email}`);
   if (has(cfg.website)) L.push(`URL;TYPE=WORK:${cfg.website}`);
@@ -113,7 +113,7 @@ for (const t of Object.values(i18n)) {
   const wa = has(cfg.whatsapp) ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(t.whatsappMessage)}` : "";
 
   const quick = [
-    ["phone", t.call, has(cfg.phone) ? `tel:${cfg.phone}` : ""],
+    ["phone", t.call, has(cfg.mobile) ? `tel:${cfg.mobile}` : has(cfg.phone) ? `tel:${cfg.phone}` : ""],   // main number
     ["whatsapp", "WhatsApp", wa],
     ["maps", t.directions, cfg.mapsUrl],
   ].filter(([, , h]) => has(h))
@@ -122,8 +122,8 @@ for (const t of Object.values(i18n)) {
     .join("\n      ");
 
   const rowsDef = [
-    ["phone", t.phoneFixed, cfg.phoneDisplay, has(cfg.phone) ? `tel:${cfg.phone}` : ""],
-    ["mobile", t.mobile, cfg.mobileDisplay, has(cfg.mobile) ? `tel:${cfg.mobile}` : ""],
+    ["mobile", t.mobile, cfg.mobileDisplay, has(cfg.mobile) ? `tel:${cfg.mobile}` : ""],          // main number
+    ["phone", t.phoneFixed, cfg.phoneDisplay, has(cfg.phone) ? `tel:${cfg.phone}` : ""],         // secondary
     ["email", t.email, cfg.email, has(cfg.email) ? `mailto:${cfg.email}` : ""],
     ["maps", t.address, addressLine, cfg.mapsUrl],
   ].filter(([, , val, h]) => has(val) && has(h));

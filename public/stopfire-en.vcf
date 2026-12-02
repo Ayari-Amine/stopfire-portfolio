@@ -5,15 +5,15 @@ FN:STOP FIRE
 ORG:STOP FIRE
 TITLE:Fire protection & prevention
 X-ABShowAs:COMPANY
-TEL;TYPE=WORK,VOICE,pref:+21670287133
-TEL;TYPE=CELL,VOICE:+21654102434
+TEL;TYPE=CELL,VOICE,pref:+21623288180
+TEL;TYPE=WORK,VOICE:+21670287133
 EMAIL;TYPE=INTERNET,WORK,pref:contact@stop-fire.tn
 URL;TYPE=WORK:https://www.stop-fire.tn
 item1.URL:https://www.linkedin.com/company/stop-fire-tunisia/
 item1.X-ABLabel:LinkedIn
 item2.URL:https://www.facebook.com/stopfiretunisie
 item2.X-ABLabel:Facebook
-item3.URL:https://wa.me/21654102434
+item3.URL:https://wa.me/21623288180
 item3.X-ABLabel:WhatsApp
 ADR;TYPE=WORK:;;4 Lot Isken 3;Ben Arous;;2013;Tunisia
 NOTE:Fire protection & prevention — Fire detection\, Automatic extinguishin
@@ -278,5 +278,5 @@ PHOTO;ENCODING=b;TYPE=JPEG:/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQF
  CIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIA
  iIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAI
  iIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA/9k=
-REV:20261202T084402Z
+REV:20261202T090814Z
 END:VCARD
