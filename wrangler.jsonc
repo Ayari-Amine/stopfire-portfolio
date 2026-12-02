@@ -1,0 +1,10 @@
+// Cloudflare deployment settings: serves the static site in ./public (no build step).
+// Works with "Workers & Pages → Create application → Import a repository".
+{
+  "name": "stopfire-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash"
+  }
+}

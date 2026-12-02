@@ -30,14 +30,16 @@ tools/make-images.py    ← regenerates favicon / contact photo / og image from 
 2. Run `node tools/build.mjs`.
 3. Commit & push. Cloudflare redeploys automatically.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → pick this repo.
-2. Production branch: `main`. Framework preset: **None**. Build command: *(leave empty)*. Build output directory: **`public`**.
-3. Deploy, then **Custom domains** → add e.g. `card.stop-fire.tn` (or the domain you choose) and follow the DNS instructions.
-4. Write that URL on the NFC cards (any NFC writer app, record type "URL").
+The repo contains `wrangler.jsonc`, which tells Cloudflare to serve the `public/` folder as-is (no build step).
 
-If the final domain is not `card.stop-fire.tn`, update `siteUrl` in `site.config.json` and rebuild (used for link previews).
+1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Import a repository** → pick `stopfire-portfolio`.
+2. Project name: `stopfire-portfolio` (must match `name` in `wrangler.jsonc`). Build command: *(empty)*. Deploy command: `npx wrangler deploy` (default).
+3. Deploy, then in the project: **Settings → Domains & Routes → Add → Custom domain** → `card.stop-fire.tn`.
+4. Write `https://card.stop-fire.tn` on the NFC cards (any NFC writer app, record type "URL").
+
+Every push to `main` redeploys automatically. If the final domain is not `card.stop-fire.tn`, update `siteUrl` in `site.config.json` and rebuild (used for link previews).
 
 ## Preview locally
 
