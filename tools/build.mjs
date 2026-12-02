@@ -37,6 +37,24 @@ const I = {
   youtube: svg('<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>'),
 };
 
+/* ---------- real brand icons, in their own colours ---------- */
+let uid = 0;
+const WA_GLYPH = "M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z";
+const B = {
+  whatsapp: () => `<svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" transform="translate(4.6 4.6) scale(.62)" d="${WA_GLYPH}"/></svg>`,
+  maps: () => {
+    const id = `gm${uid++}`;
+    return `<svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${id}"><path d="M12 1c-4.4 0-8 3.5-8 7.85C8 14.6 12 23 12 23s8-8.4 8-14.15C20 4.5 16.4 1 12 1z"/></clipPath></defs><g clip-path="url(#${id})"><rect width="24" height="24" fill="#34A853"/><path fill="#FBBC04" d="M0 10.5 12 8.6 24 12v3L0 21z"/><path fill="#4285F4" d="M0 0h9.2L12 8.6 0 10.5z"/><path fill="#EA4335" d="M9.2 0H24v12L12 8.6z"/></g><circle cx="12" cy="8.85" r="2.9" fill="#fff"/></svg>`;
+  },
+  linkedin: () => `<svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6H4.4V19h2.7zM5.75 5a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM19.6 13.8c0-2.6-.55-4.4-3.5-4.4-1.4 0-2.35.77-2.74 1.5h-.04V9.6h-2.6V19h2.7v-4.65c0-1.23.23-2.42 1.75-2.42 1.5 0 1.52 1.4 1.52 2.5V19h2.7z"/></svg>`,
+  facebook: () => `<svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.51V4.92s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66V12H7.08v3.47h3.05V24h3.75v-8.53z"/></svg>`,
+  instagram: () => {
+    const id = `ig${uid++}`;
+    return `<svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="${id}" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#${id})"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>`;
+  },
+};
+const icon = (k) => (B[k] ? B[k]() : I[k]);
+
 const a = cfg.address;
 const addressLine = `${a.street}, ${a.postcode} ${a.city}`;
 const wa = has(cfg.whatsapp) ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(cfg.whatsappMessage || "")}` : "";
@@ -50,7 +68,7 @@ const quick = [
   ["whatsapp", "WhatsApp", wa],
   ["maps", "Itinéraire", cfg.mapsUrl],
 ].filter(([, , h]) => has(h))
-  .map(([k, label, h]) => `<a ${link(h)}>${I[k]}<span>${label}</span></a>`)
+  .map(([k, label, h]) => `<a ${link(h)}>${icon(k)}<span>${label}</span></a>`)
   .concat(`<button type="button" data-share>${I.share}<span>Partager</span></button>`)
   .join("\n      ");
 
@@ -62,13 +80,13 @@ const rowsDef = [
   ["maps", "Adresse", addressLine, cfg.mapsUrl],
 ].filter(([, , v, h]) => has(v) && has(h));
 const rows = rowsDef.map(([k, label, val, h]) =>
-  `<li><a ${link(h)}><span class="row__ic">${I[k]}</span><span class="row__tx"><small>${esc(label)}</small><b>${esc(val)}</b></span>${I.chev}</a></li>`
+  `<li><a ${link(h)}><span class="row__ic">${k === "maps" ? icon(k) : I[k]}</span><span class="row__tx"><small>${esc(label)}</small><b>${esc(val)}</b></span>${I.chev}</a></li>`
 ).join("\n      ");
 
 /* socials */
 const socialDef = [["linkedin", "LinkedIn"], ["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]].filter(([k]) => has(cfg[k]));
 const socials = socialDef.length
-  ? `<div class="socials" style="--n:${socialDef.length}">${socialDef.map(([k, label]) => `<a ${link(cfg[k])} aria-label="${label}">${I[k]}<span>${label}</span></a>`).join("")}</div>`
+  ? `<div class="socials" style="--n:${socialDef.length}">${socialDef.map(([k, label]) => `<a ${link(cfg[k])} aria-label="${label}">${icon(k)}<span>${label}</span></a>`).join("")}</div>`
   : "";
 
 const services = cfg.services.map(([t, s]) => `<li><b>${esc(t)}</b><small>${esc(s)}</small></li>`).join("\n      ");
@@ -77,7 +95,7 @@ const hours = cfg.hoursRows.map(([d, h]) => `<dt data-days="${dayMap[d] ?? ""}">
 
 /* client logos — heights pre-computed for equal optical weight */
 const logos = cfg.clients.map(([name, file, h]) =>
-  `<li><img src="/assets/clients-mono/${file}.webp" alt="${esc(name)}" style="height:${h}px" loading="lazy" decoding="async"></li>`).join("\n      ");
+  `<li tabindex="0"><img class="mono" src="/assets/clients-mono/${file}.webp" alt="${esc(name)}" style="height:${h}px" loading="lazy" decoding="async"><img class="color" src="/assets/clients/${file}.webp" alt="" aria-hidden="true" style="height:${h}px" loading="lazy" decoding="async"></li>`).join("\n      ");
 const countryLine = `Présents en ${cfg.countries.join(", ").replace(/, ([^,]*)$/, " et $1")}.`;
 const websiteLabel = websiteHost;
 

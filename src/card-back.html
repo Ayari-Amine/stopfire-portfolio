@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Back of the business card for the 3D model: same layout and typeface (Inter) as the print file,
+     with larger type so it reads well on a phone. Rendered by tools/render-card-back.mjs -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#888;font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+  .back{position:relative;width:2008px;height:1299px;overflow:hidden;background:#faf9f7;color:#3a3634}
+  .back p{font-size:44px;line-height:66px;white-space:nowrap;letter-spacing:-.2px}
+  .back b{font-weight:700;color:#161414}
+  .contact{position:absolute;right:118px;top:104px}
+  .person{position:absolute;left:126px;top:520px}
+  .person b{display:block;font-size:64px;line-height:1.1;font-weight:700;letter-spacing:-.8px;color:#161414}
+  .person span{display:block;margin-top:14px;font-size:42px;color:#8b8682}
+  .logo{position:absolute;left:120px;bottom:112px;display:flex;align-items:center;gap:22px}
+  .logo img{height:150px;width:auto}
+  .logo span{font-size:108px;font-weight:800;letter-spacing:-3px;line-height:1;color:#ce2224}
+  .addr{position:absolute;right:118px;bottom:104px}
+</style>
+</head>
+<body>
+  <div class="back" id="back">
+    <div class="contact">
+      <p><b>Email :</b> {{email}}</p>
+      <p><b>Téléphone :</b> {{phoneDisplay}}</p>
+      <p><b>Mobile :</b> {{mobileDisplay}}</p>
+      <p><b>Site :</b> {{websiteHostWww}}</p>
+    </div>
+    <div class="person"><b>{{cardPerson}}</b><span>{{cardRole}}</span></div>
+    <div class="logo"><img src="../public/assets/logo.png" alt=""><span>STOP FIRE</span></div>
+    <div class="addr">
+      <p><b>Adresse :</b> {{cardAddress1}}</p>
+      <p>{{cardAddress2}}</p>
+      <p><b>Expertise :</b> Incendie · ATEX · Thermographie</p>
+    </div>
+  </div>
+</body>
+</html>
