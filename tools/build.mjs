@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
@@ -104,6 +105,11 @@ const vcard = (t) => {
   return L.map(fold).join("\r\n") + "\r\n";
 };
 
+/* content fingerprints: a changed image gets a new URL, so phones never show a cached old version */
+const fp = (...files) => createHash("sha1").update(files.map((f) => readFileSync(join(root, "public", f))).reduce((a, b) => Buffer.concat([a, b]))).digest("hex").slice(0, 10);
+const cardFrontV = fp("assets/card-front-hd.webp", "assets/card-front-700.webp", "assets/card-front-1040.webp", "assets/card-front-1400.webp");
+const cardBackV = fp("assets/card-back-hd.webp", "assets/card-back-700.webp", "assets/card-back-1040.webp", "assets/card-back-1400.webp");
+
 /* ---------- one page per language ---------- */
 const version = Date.now().toString(36);
 const raw = new Set(["quick", "rows", "socials", "services", "hours", "logos", "jsonld", "clientConfig", "hreflang",
@@ -155,7 +161,8 @@ for (const t of Object.values(i18n)) {
     quick, rows, socials, services, hours, logos, countryLine, websiteHost, websiteLabel: websiteHost, jsonld, hreflang, pageUrl,
     iconNfc: I.nfc, iconUserPlus: I.userPlus, iconClock: D.clock, iconArrow: I.arrow, iconShare: D.share, iconRotate: I.rotate, iconGlobe: GLOBE,
     year: String(new Date().getFullYear()), version,
-    clientConfig: JSON.stringify({ lang: t.lang, hours: cfg.hours, t: { openUntil: t.openUntil, closed: t.closed, toastSave: t.toastSave, toastCopied: t.toastCopied, toastSoon: t.toastSoon, shareText: t.shareText } }).replace(/</g, "\\u003c"),
+    cardFrontV, cardBackV,
+    clientConfig: JSON.stringify({ lang: t.lang, hours: cfg.hours, card: { front: `/assets/card-front-hd.webp?v=${cardFrontV}`, back: `/assets/card-back-hd.webp?v=${cardBackV}` }, t: { openUntil: t.openUntil, closed: t.closed, toastSave: t.toastSave, toastCopied: t.toastCopied, toastSoon: t.toastSoon, shareText: t.shareText } }).replace(/</g, "\\u003c"),
   };
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`Unknown placeholder {{${k}}}`);

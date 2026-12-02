@@ -31,7 +31,7 @@
     cv.className = "card3d"; cv.setAttribute("aria-hidden", "true");
     if (window.SFCard3D) {
       ($("#bbox") || stage).appendChild(cv);
-      window.SFCard3D(cv, "/assets/card-front-hd.webp", "/assets/card-back-hd.webp").then((r) => {
+      window.SFCard3D(cv, (cfg.card && cfg.card.front) || "/assets/card-front-hd.webp", (cfg.card && cfg.card.back) || "/assets/card-back-hd.webp").then((r) => {
         if (!r) { cv.remove(); return; }
         gl3d = r; stage.classList.add("is-3d");
         let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => gl3d.resize(), 120); });
