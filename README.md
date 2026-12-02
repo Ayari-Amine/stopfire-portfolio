@@ -39,7 +39,8 @@ The repo contains `wrangler.jsonc`, which tells Cloudflare to serve the `public/
 3. Deploy, then in the project: **Settings → Domains & Routes → Add → Custom domain** → `card.stop-fire.tn`.
 4. Write `https://card.stop-fire.tn` on the NFC cards (any NFC writer app, record type "URL").
 
-Every push to `main` redeploys automatically. If the final domain is not `card.stop-fire.tn`, update `siteUrl` in `site.config.json` and rebuild (used for link previews).
+Manual deploy (from the project folder, after `git pull`): `npx wrangler deploy` (first time: `npx wrangler login`).
+The domain `card.stop-fire.tn` is declared in `wrangler.jsonc`. If the final domain is not `card.stop-fire.tn`, update `siteUrl` in `site.config.json` and rebuild (used for link previews).
 
 ## Preview locally
 

@@ -1,10 +1,16 @@
 // Cloudflare deployment settings: serves the static site in ./public (no build step).
-// Works with "Workers & Pages → Create application → Import a repository".
+// Deploy manually from the project folder with:   npx wrangler deploy
 {
   "name": "stopfire-portfolio",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // the site is served only on the company subdomain
+  "routes": [
+    { "pattern": "card.stop-fire.tn", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }
