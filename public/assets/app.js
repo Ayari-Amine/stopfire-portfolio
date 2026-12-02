@@ -2,6 +2,19 @@
 (() => {
   "use strict";
   const cfg = window.SF || {};
+  const T = cfg.t || {};
+
+  /* ---------- Language: remember the visitor's choice; first visit follows the phone's language ---------- */
+  try {
+    const KEY = "sf-lang", saved = localStorage.getItem(KEY);
+    document.querySelectorAll("a.lang").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem(KEY, a.dataset.lang); } catch (_) {} }));
+    const langs = (navigator.languages || [navigator.language || ""]).join(",");
+    if (!saved && cfg.lang === "fr" && /^en/i.test(navigator.language || "") && !/(^|,)(fr|ar)/i.test(langs)) {
+      localStorage.setItem(KEY, "en"); location.replace("/en/" + location.search);
+    } else if (saved && saved !== cfg.lang) {
+      location.replace((saved === "en" ? "/en/" : "/") + location.search);
+    }
+  } catch (_) { /* storage blocked: stay on this page */ }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
@@ -141,16 +154,16 @@
   const say = (m) => { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 2200); };
 
   /* ---------- Save / share ---------- */
-  $$('a[href="/stopfire.vcf"]').forEach((a) => a.addEventListener("click", () => { if (navigator.vibrate) navigator.vibrate(10); say("Ouverture de la fiche contact…"); }));
+  $$('a[href$=".vcf"]').forEach((a) => a.addEventListener("click", () => { if (navigator.vibrate) navigator.vibrate(10); say(T.toastSave); }));
   const share = async () => {
-    const data = { title: "STOP FIRE", text: "STOP FIRE — Protection & prévention incendie", url: location.href };
+    const data = { title: "STOP FIRE", text: T.shareText, url: location.href };
     try {
       if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(location.href); say("Lien copié"); }
+      else { await navigator.clipboard.writeText(location.href); say(T.toastCopied); }
     } catch (_) { /* cancelled */ }
   };
   $$("[data-share], #share2").forEach((b) => b.addEventListener("click", share));
-  $$("[data-todo]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); say("Lien bientôt disponible"); }));
+  $$("[data-todo]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); say(T.toastSoon); }));
 
   /* ---------- Sticky save bar ---------- */
   const save = $("#save"), dock = $("#dock");
@@ -172,7 +185,7 @@
     const now = (+get("hour") % 24) * 60 + +get("minute");
     const m = (s) => { const [h, mm] = s.split(":").map(Number); return h * 60 + mm; };
     const slot = cfg.hours.find((h) => h.days.includes(day) && now >= m(h.open) && now < m(h.close));
-    state.textContent = slot ? `Ouvert · jusqu’à ${slot.close}` : "Fermé";
+    state.textContent = slot ? `${T.openUntil} ${slot.close}` : T.closed;
     state.className = "status" + (slot ? " is-open" : "");
     state.hidden = false;
     const dt = document.querySelector(`.hours dt[data-days*="${day}"]`);

@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{t_lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{company}} · {{tagline}}</title>
-<meta name="description" content="{{company}} — {{jobTitle}}. Détection, extinction automatique, désenfumage, extincteurs & RIA, études ATEX, thermographie. {{city}}.">
+<meta name="description" content="{{company}} — {{jobTitle}}. {{t_metaDescription}} {{city}}.">
 <meta name="theme-color" content="#fbf8f3">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="{{siteUrl}}/">
+<link rel="canonical" href="{{pageUrl}}">
+{{hreflang}}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{company}} · {{tagline}}">
-<meta property="og:description" content="{{jobTitle}} — enregistrez notre contact en un clic.">
+<meta property="og:description" content="{{jobTitle}} — {{t_ogDescription}}">
 <meta property="og:image" content="{{siteUrl}}/assets/og.jpg">
-<meta property="og:url" content="{{siteUrl}}/">
+<meta property="og:url" content="{{pageUrl}}">
+<meta property="og:locale" content="{{t_lang}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -28,22 +30,23 @@
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="hero__grain" aria-hidden="true"></div>
+  <a class="lang" href="{{t_switchHref}}" hreflang="{{t_switchLang}}" lang="{{t_switchLang}}" aria-label="{{t_switchAria}}" data-lang="{{t_switchLang}}">{{iconGlobe}}<span>{{t_switchLabel}}</span></a>
 
   <div class="stage" id="stage">
     <div class="bbox" id="bbox">
-    <div class="bcard" id="bcard" role="img" aria-label="Carte de visite STOP FIRE (recto : logo STOP FIRE, sécurité incendie, ATEX, thermographie ; verso : {{cardPerson}}, {{cardRole}}, {{email}}, {{phoneDisplay}}, {{mobileDisplay}}). Glissez pour la faire pivoter, touchez pour la retourner.">
+    <div class="bcard" id="bcard" role="img" aria-label="{{t_cardAria}}">
       <div class="bface bface--front"><img src="/assets/card-front-1040.webp" srcset="/assets/card-front-700.webp 700w, /assets/card-front-1040.webp 1040w, /assets/card-front-1400.webp 1400w" sizes="340px" width="1040" height="673" alt="" fetchpriority="high" decoding="async"><div class="glare"></div></div>
       <i class="bedge" style="--z:-1.2"></i><i class="bedge" style="--z:-0.8"></i><i class="bedge" style="--z:-0.4"></i><i class="bedge" style="--z:0"></i><i class="bedge" style="--z:0.4"></i><i class="bedge" style="--z:0.8"></i><i class="bedge" style="--z:1.2"></i>
       <div class="bface bface--back"><img src="/assets/card-back-1040.webp" srcset="/assets/card-back-700.webp 700w, /assets/card-back-1040.webp 1040w, /assets/card-back-1400.webp 1400w" sizes="340px" width="1040" height="673" alt="" decoding="async"><div class="glare"></div></div>
     </div>
     </div>
     <div class="stage__shadow" id="cardShadow"></div>
-    <p class="stage__hint" id="hint">{{iconRotate}}Glissez pour faire pivoter · touchez pour retourner</p>
+    <p class="stage__hint" id="hint">{{iconRotate}}{{t_hint}}</p>
   </div>
 
   <div class="hero__copy">
-    <p class="label label--dark">{{tagline}} · Depuis {{since}}</p>
-    <h1 class="display">Protéger, prévenir,<br><em class="grad">contrôler.</em></h1>
+    <p class="label label--dark">{{tagline}} · {{t_since}} {{since}}</p>
+    <h1 class="display">{{t_headline1}}<br><em class="grad">{{t_headline2}}</em></h1>
   </div>
 </header>
 
@@ -51,18 +54,18 @@
 <main class="sheet">
 
   <section class="actions">
-    <a class="btn-primary" id="save" href="/stopfire.vcf">
-      {{iconUserPlus}}<span>Enregistrer le contact</span>
+    <a class="btn-primary" id="save" href="{{t_vcf}}">
+      {{iconUserPlus}}<span>{{t_save}}</span>
     </a>
-    <nav class="quick" aria-label="Nous contacter">
+    <nav class="quick" aria-label="{{t_quickAria}}">
       {{quick}}
     </nav>
   </section>
 
   <section class="card rv">
     <header class="card__head">
-      <p class="label">Expertises</p>
-      <h2 class="h2">Six métiers, une seule exigence.</h2>
+      <p class="label">{{t_expLabel}}</p>
+      <h2 class="h2">{{t_expTitle}}</h2>
     </header>
     <ol class="list list--num">
       {{services}}
@@ -71,8 +74,8 @@
 
   <section class="card rv">
     <header class="card__head">
-      <p class="label">Références</p>
-      <h2 class="h2">Ils nous font confiance.</h2>
+      <p class="label">{{t_refLabel}}</p>
+      <h2 class="h2">{{t_refTitle}}</h2>
       <p class="muted">{{countryLine}}</p>
     </header>
     <ul class="logos">
@@ -82,15 +85,15 @@
 
   <section class="card rv">
     <header class="card__head">
-      <p class="label">Contact</p>
-      <h2 class="h2">Restons en contact.</h2>
+      <p class="label">{{t_contactLabel}}</p>
+      <h2 class="h2">{{t_contactTitle}}</h2>
     </header>
     <ul class="list">
       {{rows}}
     </ul>
     <div class="hours">
       <div class="hours__head">
-        <span class="hours__title">{{iconClock}}Horaires</span>
+        <span class="hours__title">{{iconClock}}{{t_hours}}</span>
         <span class="status" id="openState" hidden></span>
       </div>
       <dl>
@@ -104,15 +107,15 @@
 <!-- ================= FOOTER ================= -->
 <footer class="foot">
   <img class="foot__mark" src="/assets/logo.webp" width="300" height="408" alt="" loading="lazy">
-  <p class="foot__title">Une question ?<br><em class="grad">Parlons-en.</em></p>
+  <p class="foot__title">{{t_footTitle1}}<br><em class="grad">{{t_footTitle2}}</em></p>
   <a class="btn-ghost" href="{{website}}" target="_blank" rel="noopener">{{websiteLabel}}{{iconArrow}}</a>
   <p class="foot__copy">© {{year}} {{company}} · {{city}}</p>
 </footer>
 
 <!-- sticky save bar (appears once the main button is scrolled away) -->
 <div class="dock" id="dock" aria-hidden="true">
-  <a class="btn-primary" href="/stopfire.vcf" tabindex="-1">{{iconUserPlus}}<span>Enregistrer le contact</span></a>
-  <button class="dock__share" id="share2" type="button" aria-label="Partager" tabindex="-1">{{iconShare}}</button>
+  <a class="btn-primary" href="{{t_vcf}}" tabindex="-1">{{iconUserPlus}}<span>{{t_save}}</span></a>
+  <button class="dock__share" id="share2" type="button" aria-label="{{t_share}}" tabindex="-1">{{iconShare}}</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

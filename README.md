@@ -16,7 +16,8 @@ public/                 ← the website (this folder is what gets deployed)
                           back re-rendered with larger type (src/card-back.html + tools/render-card-back.mjs)
   assets/hero/          ← Protéger / Prévenir / Contrôler banner images (from our posters)
   assets/clients/       ← client logos (from our "Ils nous font confiance" poster)
-site.config.json        ← ALL the content: phones, links, hours, services…
+site.config.json        ← contact data: phones, links, address, clients…
+src/i18n.json           ← all page texts in French (/) and English (/en/)
 src/template.html       ← page template
 tools/build.mjs         ← builds index.html + stopfire.vcf from the config
 tools/make-images.py    ← regenerates favicon / contact photo / og image from logo.png
@@ -25,6 +26,7 @@ tools/make-images.py    ← regenerates favicon / contact photo / og image from 
 ## Change a phone number, link, etc.
 
 1. Edit `site.config.json` (an empty `""` hides a button; `"#todo"` shows it with a "bientôt disponible" message).
+   Texts (French + English) live in `src/i18n.json`.
 2. Run `node tools/build.mjs`.
 3. Commit & push. Cloudflare redeploys automatically.
 
